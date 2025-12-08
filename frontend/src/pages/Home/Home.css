@@ -1,0 +1,216 @@
+.home-page {
+  min-height: 100vh;
+  padding: 0; /* Removed top/bottom padding to allow full viewport hero */
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+.carousel-container {
+  width: 100vw !important;
+  height: 100vh !important;
+  position: relative !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.hero-title {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 10 !important;
+  text-align: center !important;
+  font-size: 4rem !important;
+  color: #FFD700 !important; /* Yellow */
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8) !important;
+  margin: 0 !important;
+  pointer-events: none; /* So it doesn't interfere with mouse events for pause */
+  line-height: 1.2; /* Improved readability */
+  max-width: 80%; /* Prevent overflow on smaller screens */
+}
+
+.carousel-track {
+  display: flex;
+  width: 600%;
+  height: 100%;
+}
+
+.carousel-slide {
+  width: calc(100% / 6);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.35);
+}
+
+@media (max-width: 768px) {
+  .carousel-track { height: 100%; }
+  .hero-title {
+    font-size: 2.5rem !important;
+    max-width: 90%;
+  }
+}
+
+.blogs-section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  background-color: #f8f9fa;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: #FFD700; /* Yellow */
+  font-weight: 600;
+}
+
+.blogs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .blogs-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.blog-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  border: none; /* Removed yellow border */
+}
+
+.blog-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
+}
+
+.blog-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.blog-content {
+  padding: 1.5rem;
+}
+
+.blog-title {
+  font-size: 1.3rem;
+  margin: 0 0 0.5rem 0;
+  color: white; /* Yellow */
+  font-weight: 500;
+}
+
+.blog-excerpt {
+  color: #666;
+  line-height: 1.5;
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+}
+
+.blog-link {
+  color: #FFD700; /* Yellow */
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.blog-link:hover {
+  color: #FFA500; /* Darker orange-yellow for hover */
+}
+
+.bg-wrapper {
+  width: 100vw !important;
+  min-height: 200vh !important;
+  position: relative !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('C:\Users\Yash\OneDrive\Desktop\Yash\GoSky\frontend\src\assets\img1.jpeg');
+  background-size: cover !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.section-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.bg-wrapper .section-title {
+  color: #FFD700 !important;;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.bg-wrapper .blog-card {
+  background: #1a1a1a !important;
+  color: white !important;
+  border: none !important; /* Removed yellow border */
+  backdrop-filter: blur(10px);
+}
+
+.bg-wrapper .blog-title {
+  color: white; /* Yellow */
+}
+
+.bg-wrapper .blog-excerpt {
+  color: white !important;
+}
+
+.bg-wrapper .blog-link {
+  color: #FFD700 !important; /* Yellow */
+}
+
+.bg-wrapper .blog-link:hover {
+  color: #FFA500 !important; /* Darker yellow on hover */
+}
+
+@media (max-width: 768px) {
+  .section-content,
+  .blogs-section {
+    padding: 2rem 1rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .blogs-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .blog-image {
+    height: 180px;
+  }
+}

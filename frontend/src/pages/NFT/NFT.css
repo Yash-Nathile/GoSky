@@ -1,0 +1,262 @@
+.nft-page {
+  min-height: 100vh;
+  padding: 0;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+.carousel-container {
+  width: 100vw !important;
+  height: 100vh !important;
+  position: relative !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.hero-title {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 10 !important;
+  text-align: center !important;
+  font-size: 4rem !important;
+  color: #FFD700 !important; /* Yellow */
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8) !important;
+  margin: 0 !important;
+  pointer-events: none; /* So it doesn't interfere with mouse events for pause */
+  line-height: 1.2; /* Improved readability */
+  max-width: 80%; /* Prevent overflow on smaller screens */
+}
+
+.carousel-track {
+  display: flex;
+  width: 600%;
+  height: 100%;
+}
+
+.carousel-slide {
+  width: calc(100% / 6);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.35);
+}
+
+@media (max-width: 768px) {
+  .carousel-track { height: 100%; }
+  .hero-title {
+    font-size: 2.5rem !important;
+    max-width: 90%;
+  }
+}
+
+.bg-wrapper {
+  width: 100vw !important;
+  min-height: 200vh !important;
+  position: relative !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../../assets/img1.jpeg');
+  background-size: cover !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.section-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.section-title {
+  text-align: center !important;
+  font-size: 4rem !important;
+  margin-bottom: 3rem;
+  color: #FFD700; /* Yellow, inspired by fantasy themes with golden accents */
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.nfts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .nfts-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+.nft-card {
+  background: rgba(26, 26, 26, 0.8) !important; /* Semi-transparent dark for better image integration */
+  color: white !important;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  border: none;
+  border: 3px solid #4a7c59; /* Green-gold frame inspired by reference */
+  position: relative;
+}
+
+/* Removed ::before and hover::before to eliminate any colored glow on hover */
+
+.nft-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  transform: translateY(-5px);
+}
+
+.nft-image-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.nft-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6) contrast(1.1); /* Darken image slightly to match fantasy mood */
+}
+
+.nft-rarity-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #4a7c59; /* Green from reference */
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  z-index: 2;
+}
+
+.nft-content {
+  padding: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.nft-title {
+  font-size: 1.3rem;
+  margin: 0 0 0.5rem 0;
+  color: #FFD700; /* Golden yellow for titles */
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.power-stats {
+  margin-bottom: 1rem;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #fff;
+  min-width: 80px;
+  font-weight: 500;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-fill.attack {
+  background: linear-gradient(90deg, #ff6b6b, #ee5a24);
+}
+
+.progress-fill.defence {
+  background: linear-gradient(90deg, #4ecdc4, #44a08d);
+}
+
+.stat-value {
+  font-size: 0.9rem;
+  color: #FFD700;
+  font-weight: bold;
+  min-width: 30px;
+  text-align: right;
+}
+
+.nft-description {
+  color: #ccc; /* Lighter gray for description */
+  line-height: 1.5;
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .section-content {
+    padding: 2rem 1rem;
+  }
+  
+  .section-title {
+    font-size: 3rem !important;
+  }
+  
+  .nfts-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .nft-image-container {
+    height: 200px;
+  }
+  
+  .stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  
+  .stat-label {
+    min-width: auto;
+  }
+  
+  .stat-value {
+    min-width: auto;
+    align-self: flex-end;
+  }
+}

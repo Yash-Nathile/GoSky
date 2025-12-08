@@ -1,0 +1,35 @@
+{
+  "name": "gogame",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "axios": "^1.13.2",
+    "express": "^5.1.0",
+    "framer-motion": "^10.18.0",
+    "mongoose": "^9.0.0",
+    "multer": "^2.0.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.14.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "vite": "^5.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "install-fm": "npm install framer-motion",
+    "postinstall": "node -e \"console.log('postinstall: dependencies installed. If framer-motion is missing run npm run install-fm')\""
+  },
+  "vite": {
+    "build": {
+      "outDir": "dist"
+    },
+    "dev": {
+      "port": 5173
+    }
+  }
+}
